@@ -13,7 +13,8 @@ public class StartPage : ContentPage
         "Stepper ja Slider",
         "Lumememm",
         "Puu elutsükkel",
-        "Jõulukuusk"
+        "Jõulukuusk",
+        "PopUp teated"
     };
 
     public StartPage()
@@ -38,8 +39,50 @@ public class StartPage : ContentPage
             nupp.Clicked += async (sender, e) => await Navigation.PushAsync(LooLeht(nr));
             vsl.Add(nupp);
         }
+        // 2. Punane testnupp mälu nullimiseks
+        Button nulliNupp = new Button
+        {
+            Text = "Nulli seaded (Testimiseks)",
+            BackgroundColor = Colors.Red,
+            TextColor = Colors.White,
+            CornerRadius = 10,
+            HeightRequest = 50,
+            Margin = new Thickness(0, 30, 0, 0)
+        };
+        nulliNupp.Clicked += async (sender, e) =>
+        {
+            Preferences.Default.Remove("EsimeneKäivitamine");
+            await DisplayAlertAsync("Edukalt nullitud", "Mälu on tühjendatud. Kui sa lehe uuesti avad, käitub äpp nagu täiesti uus!", "OK");
+        };
+        vsl.Add(nulliNupp);
 
         Content = new ScrollView { Content = vsl };
+    }
+    protected override async void OnAppearing()
+    {
+        base.OnAppearing();
+
+        // 1. Loeme mälust, kas on esimene käivitamine (vaikimisi true)
+        bool onEsimeneStart = Preferences.Default.Get("EsimeneKäivitamine", true);
+
+        // 2. Kui on esimene start, näitame tervitust
+        if (onEsimeneStart)
+        {
+            bool vastus = await DisplayAlertAsync("Tere tulemast!",
+                "Tundub, et avasid selle rakenduse esimest korda. Kas soovid näha lühikest juhendit?",
+                "Jah, palun",
+                "Ei, saan ise hakkama");
+
+            if (vastus)
+            {
+                await DisplayAlertAsync("Juhend",
+                    "Siin on sinu lühike juhend: vali menüüst sobiv teema ja uuri, kuidas elemendid töötavad!",
+                    "Selge");
+            }
+
+            // 3. Salvestame info, et esimene käivitamine on tehtud
+            Preferences.Default.Set("EsimeneKäivitamine", false);
+        }
     }
 
     // Leht luuakse alles siis, kui nuppu vajutatakse (mitte kõik korraga äpi käivitamisel)
@@ -56,7 +99,8 @@ public class StartPage : ContentPage
             case 6: return new LiuguridPage();
             case 7: return new LumememmPage();
             case 8: return new TreePage();
-            default: return new KuuskPage();
+            case 9: return new KuuskPage();
+            default: return new PopUpPage();
         }
     }
 
