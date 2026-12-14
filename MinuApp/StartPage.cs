@@ -14,7 +14,9 @@ public class StartPage : ContentPage
         "Lumememm",
         "Puu elutsükkel",
         "Jõulukuusk",
-        "PopUp teated"
+        "PopUp teated",
+        "Grid",
+        "Kaardid"
     };
 
     public StartPage()
@@ -100,7 +102,9 @@ public class StartPage : ContentPage
             case 7: return new LumememmPage();
             case 8: return new TreePage();
             case 9: return new KuuskPage();
-            default: return new PopUpPage();
+            case 10: return new PopUpPage();
+            case 11: return new GridPage();
+            default: return new KaardidPage();
         }
     }
 
