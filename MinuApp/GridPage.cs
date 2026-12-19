@@ -28,7 +28,8 @@ namespace MinuApp
                 new RowDefinition { Height = GridLength.Auto },                          // Picker – nii kõrge kui vaja
                 new RowDefinition { Height = new GridLength(2, GridUnitType.Star) },     // pilt – 2 osa
                 new RowDefinition { Height = new GridLength(3, GridUnitType.Star) },     // 3x3 grid – 3 osa
-                new RowDefinition { Height = new GridLength(60) }                        // lülitid – täpselt 60
+                new RowDefinition { Height = new GridLength(60) },                       // lülitid – täpselt 60
+                new RowDefinition { Height = GridLength.Auto }                           // navigatsioon – nii kõrge kui vaja
             },
                 ColumnDefinitions =
             {
@@ -62,6 +63,10 @@ namespace MinuApp
 
             peaGrid.Add(Luliti("Näita gridi", swGrid), 0, 3);
             peaGrid.Add(Luliti("Näita pilti", swPilt), 1, 3);
+
+            var nav = StartPage.LooNavigatsioon(Navigation, 12);
+            peaGrid.Add(nav, 0, 4);
+            Grid.SetColumnSpan(nav, 2); // venita nupud üle kahe veeru keskele
 
             Content = peaGrid;
         }

@@ -30,6 +30,7 @@ namespace MinuApp
                 new RowDefinition { Height = GridLength.Auto },
                 new RowDefinition { Height = GridLength.Auto },
                 new RowDefinition { Height = GridLength.Auto },
+                new RowDefinition { Height = GridLength.Auto },
                 new RowDefinition { Height = GridLength.Auto }
             }
             };
@@ -81,6 +82,10 @@ namespace MinuApp
             lylitid.Add(Luliti("Varjud", varjudSwitch), 1, 0);
             galerii.Add(lylitid, 0, 3);
             Grid.SetColumnSpan(lylitid, 2);
+
+            var nav = StartPage.LooNavigatsioon(Navigation, -1);
+            galerii.Add(nav, 0, 4);
+            Grid.SetColumnSpan(nav, 2); // venita nupud üle kahe veeru keskele
 
             Content = new ScrollView { Content = galerii };
         }
